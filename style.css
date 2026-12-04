@@ -1,0 +1,237 @@
+:root {
+  --gb-red: #d71920;
+  --gb-red-dark: #8f080d;
+  --gb-red-light: #f0443d;
+  --screen: #dce8c8;
+  --ink: #111217;
+  --button: #3e4148;
+  --button-shadow: #17181c;
+}
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: helvetica, arial, sans-serif;
+    margin: 25px;
+    min-height: 100vh;
+  padding: 32px 16px;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.2), transparent 34%),
+    linear-gradient(135deg, #8e1116 0%, var(--gb-red) 46%, #a90a10 100%);
+  }
+  
+  main {
+  position: relative;
+  width: min(100%, 720px);
+  min-height: 820px;
+  margin: 0 auto;
+  padding: 52px 42px 44px;
+  overflow: hidden;
+  border: 4px solid #69070b;
+  border-radius: 34px 34px 50px 50px;
+  background: linear-gradient(105deg, rgba(255,255,255,.2), transparent 19%),
+    linear-gradient(160deg, var(--gb-red-light), var(--gb-red) 42%, #b1080e);
+  box-shadow: 0 22px 0 rgba(65,0,2,.3), inset 0 0 0 3px rgba(255,255,255,.12);
+}
+
+  
+  header {
+    border-bottom: 1px solid black;
+  }
+  
+  h1 {
+    font-weight: bold;
+    color: #000;
+  }
+  
+  .bold {
+    font-weight: bold;
+  }
+  
+  p {
+    max-width: 600px;
+  }
+  
+  
+  li {
+    margin-bottom: 5px;
+  }
+  
+  footer {
+    padding-top: 25px;
+    border-top: 1px solid black;
+  }
+  
+  footer a {
+    float:left;
+    margin:5px;
+  }
+  
+  .pet-image {
+   position: relative;
+  z-index: 2;
+  width: min(260px, 80%);
+  height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 8px rgba(72,47,92,.2));
+  transform-origin: center center;
+  }
+  
+/* Control panel */
+.dashboard {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 44px 20px 0;
+}
+
+.dashboard div { background: transparent; }
+
+/* The changing pet name becomes the logo beneath the screen. */
+.dashboard > div:has(.petName) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+ 
+.pet-image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 430px;
+  padding: 28px;
+  overflow: hidden;
+  border: 8px solid #f2f2f2;
+  border-radius: 26px;
+  background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,0)), var(--screen);
+  box-shadow: 0 0 0 5px #202125, 0 0 0 10px #07080a,
+    inset 0 0 0 4px #99a786, inset 0 0 24px rgba(48,67,45,.45);
+}
+  
+ .button-container {
+  display: grid;
+  grid-template-columns: repeat(2, 130px);
+  justify-content: center;
+  gap: 18px 22px;
+  width: min(100%, 320px);
+  margin: 24px auto 0;
+}
+
+.button-container button,
+.change-name-button {
+  appearance: none;
+  width: 130px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 3px solid var(--button-shadow);
+  border-radius: 12px;
+  color: #000000;
+}
+
+  .grape {
+    position: absolute;
+    width: 40px;
+    height: auto;
+    display: none;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.button-container button:hover,
+.change-name-button:hover { filter: brightness(1.07); transform: translateY(-2px); }
+
+.button-container button:active,
+.change-name-button:active { box-shadow: 0 1px 0 rgba(56,43,77,.2); transform: translateY(2px); }
+
+
+/* Animation that rotates the pet 15 degrees back and forth */
+
+@keyframes petSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-15deg);
+    }
+
+    75% {
+        transform: rotate(15deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+#name-input {
+ width: calc(100% - 116px);
+  min-height: 44px;
+  margin-right: 8px;
+  padding: 9px 12px;
+  border: 2px solid #ded2f4;
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+/* Class that activates the animation */
+.pet-image.rotate-pet  {
+    animation: petSpin 1s ease-in-out;
+}
+
+@keyframes swimmingAnimation {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-12px) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateX(12px) rotate(8deg);
+    }
+
+    75% {
+        transform: translateX(-8px) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+.pet-image.swimming {
+    animation: swimmingAnimation 1s ease-in-out;
+}
+
+.water {
+    position: absolute;
+    display: none;
+    z-index: 3;
+    width: 260px;
+    height: auto;
+    left: 50%;
+    top: 62%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  body { padding: 22px 12px; }
+  main { display: block; }
+  .pet-image-container { min-height: 300px; }
+  .dashboard { padding: 26px 20px 30px; }
+}
