@@ -1,7 +1,4 @@
 ##LIVE DEMO
 
-https://maaa0041.github.io/CIT-384-project2/
+https://maaa0041.github.io/CIT-384-hw10
 
-## UNIQUE METHODS USED
--- .removeClass()
--- .position()
