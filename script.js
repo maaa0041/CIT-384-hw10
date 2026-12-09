@@ -276,4 +276,8 @@ function triggerViolation() {
   console.log("Weight:", pet_info.weight);
   console.log("Happiness:", pet_info.happiness);
   console.groupEnd();
+  console.log(
+    "%cGIGA PET STATUS",
+    "color: white; background: purple; font-size: 18px; padding: 5px;"
+  );
     }
