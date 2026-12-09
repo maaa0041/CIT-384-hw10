@@ -31,6 +31,12 @@ $(function() { // Makes sure that your function is called once all the DOM eleme
       //Fix 
      playSound('sounds/eating_sounds.mp3');
       triggerTypeError();
+      console.group("Treat Button Interaction");
+console.log("Pet before treat:", pet_info);
+console.log("Happiness increased by 4");
+console.log("Weight increased by 2");
+console.log("Pet after treat:", pet_info);
+console.groupEnd();
       checkAndUpdatePetInfoInHtml();
     }
     
@@ -276,8 +282,5 @@ function triggerViolation() {
   console.log("Weight:", pet_info.weight);
   console.log("Happiness:", pet_info.happiness);
   console.groupEnd();
-  console.log(
-    "%cGIGA PET STATUS",
-    "color: white; background: purple; font-size: 18px; padding: 5px;"
-  );
+  console.log("%cGIGA PET STATUS","color: white; background: purple; font-size: 18px; padding: 5px;");
     }
